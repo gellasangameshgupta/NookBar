@@ -4,6 +4,7 @@ import Combine
 final class OverlayCoordinator {
     private let batteryMonitor: BatteryStatusMonitor
     private let preferences: AppPreferences
+    private let shelfStore: ShelfStore
     private var controllers: [String: OverlayWindowController] = [:]
     private var displaySelectionObserver: AnyCancellable?
     private var screenObserver: NSObjectProtocol?
@@ -11,10 +12,12 @@ final class OverlayCoordinator {
 
     init(
         preferences: AppPreferences,
-        batteryMonitor: BatteryStatusMonitor = BatteryStatusMonitor()
+        batteryMonitor: BatteryStatusMonitor = BatteryStatusMonitor(),
+        shelfStore: ShelfStore = ShelfStore()
     ) {
         self.preferences = preferences
         self.batteryMonitor = batteryMonitor
+        self.shelfStore = shelfStore
     }
 
     func start() {
@@ -72,7 +75,8 @@ final class OverlayCoordinator {
                 let controller = OverlayWindowController(
                     screen: target.screen,
                     preferences: preferences,
-                    batteryMonitor: batteryMonitor
+                    batteryMonitor: batteryMonitor,
+                    shelfStore: shelfStore
                 )
                 controllers[target.identifier] = controller
                 controller.show()

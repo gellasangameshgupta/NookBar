@@ -9,15 +9,17 @@ final class OverlayWindowController {
     init(
         screen: NSScreen,
         preferences: AppPreferences,
-        batteryMonitor: BatteryStatusMonitor
+        batteryMonitor: BatteryStatusMonitor,
+        shelfStore: ShelfStore
     ) {
-        let viewModel = OverlayViewModel(preferences: preferences)
+        let viewModel = OverlayViewModel(preferences: preferences, shelfStore: shelfStore)
 
         self.screen = screen
         hostingView = NSHostingView(
             rootView: NookBarOverlayView(
                 viewModel: viewModel,
-                batteryMonitor: batteryMonitor
+                batteryMonitor: batteryMonitor,
+                shelfStore: shelfStore
             )
         )
         panel = NookBarPanel(

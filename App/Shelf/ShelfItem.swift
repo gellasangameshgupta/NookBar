@@ -40,7 +40,7 @@ enum ShelfItemKind: Equatable {
 }
 
 enum ShelfItemPayload: Equatable {
-    case file(URL)
+    case file(URL?)
     case link(URL)
     case text(String)
 }
@@ -51,4 +51,13 @@ struct ShelfItem: Identifiable, Equatable {
     let title: String
     let subtitle: String
     let payload: ShelfItemPayload
+    let fileBookmarkData: Data?
+
+    var isAvailable: Bool {
+        if case let .file(url) = payload {
+            return url != nil
+        }
+
+        return true
+    }
 }

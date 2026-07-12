@@ -4,24 +4,21 @@ import Foundation
 final class OverlayViewModel: ObservableObject {
     @Published private(set) var state = OverlayState()
     @Published private(set) var isHovering = false
-    @Published private(set) var shelfItems: [ShelfItem] = []
     @Published private(set) var isShelfDropTargeted = false
-    @Published private(set) var shelfActionMessage: String?
 
     private let preferences: AppPreferences
     private let shelfDropIngestion: ShelfDropIngestion
-    private let shelfItemActionDispatcher: ShelfItemActionPerforming
+    let shelfStore: ShelfStore
     private var hoverWorkItem: DispatchWorkItem?
-    private var shelfActionMessageDismissal: DispatchWorkItem?
 
     init(
         preferences: AppPreferences,
         shelfDropIngestion: ShelfDropIngestion = ShelfDropIngestion(),
-        shelfItemActionDispatcher: ShelfItemActionPerforming = ShelfItemActionDispatcher()
+        shelfStore: ShelfStore = ShelfStore()
     ) {
         self.preferences = preferences
         self.shelfDropIngestion = shelfDropIngestion
-        self.shelfItemActionDispatcher = shelfItemActionDispatcher
+        self.shelfStore = shelfStore
     }
 
     var presentation: OverlayPresentation {
@@ -98,28 +95,15 @@ final class OverlayViewModel: ObservableObject {
         }
 
         shelfDropIngestion.ingest(providers: providers) { [weak self] candidate in
-            guard let candidate, let item = ShelfItemNormalizer.item(from: candidate) else {
+            guard let candidate else {
                 return
             }
 
             DispatchQueue.main.async {
-                self?.shelfItems.append(item)
+                self?.shelfStore.append(candidate)
             }
         }
         return true
-    }
-
-    func performShelfAction(for item: ShelfItem) {
-        let result = shelfItemActionDispatcher.performAction(for: item)
-
-        switch result {
-        case .opened:
-            showShelfActionMessage("Opened \(item.title)")
-        case .copied:
-            showShelfActionMessage("Copied text")
-        case .failed:
-            showShelfActionMessage("Couldn’t \(item.kind == .text ? "copy" : "open") \(item.title)")
-        }
     }
 
     private func cancelPendingHoverTransition() {
@@ -127,14 +111,4 @@ final class OverlayViewModel: ObservableObject {
         hoverWorkItem = nil
     }
 
-    private func showShelfActionMessage(_ message: String) {
-        shelfActionMessageDismissal?.cancel()
-        shelfActionMessage = message
-
-        let dismissal = DispatchWorkItem { [weak self] in
-            self?.shelfActionMessage = nil
-        }
-        shelfActionMessageDismissal = dismissal
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: dismissal)
-    }
 }
