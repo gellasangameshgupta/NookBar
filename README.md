@@ -9,6 +9,7 @@ NookBar is a macOS top-edge companion: a compact, non-activating surface that ex
 - Expands from hover or click with configurable hover delay and reversible animation.
 - Uses Liquid Glass on macOS 26 when available, with accessible material and high-contrast fallbacks on earlier systems.
 - Shows live internal-battery percentage and charging state, with immediate macOS power-source updates and a polling fallback.
+- Provides a temporary Drop Pad for files, HTTP(S) links, and text; dragging an accepted item over compact NookBar opens the pad before release. In the current session, file/link rows open with macOS and text rows copy to the clipboard; dropped items remain only in memory.
 
 ## Requirements
 

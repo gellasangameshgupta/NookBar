@@ -20,6 +20,10 @@ struct OverlayState: Equatable {
         presentation = .expanded
     }
 
+    mutating func openForShelfDrop() {
+        presentation = .expanded
+    }
+
     mutating func closeFromHover() {
         presentation = .compact
     }

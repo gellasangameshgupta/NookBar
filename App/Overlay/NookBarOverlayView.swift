@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct NookBarOverlayView: View {
     @ObservedObject var viewModel: OverlayViewModel
@@ -12,6 +13,15 @@ struct NookBarOverlayView: View {
             surface
         }
         .frame(width: OverlayGeometry.hostSize.width, height: OverlayGeometry.hostSize.height, alignment: .top)
+        .background {
+            Color.clear
+                .contentShape(Rectangle())
+                .onDrop(
+                    of: [UTType.fileURL.identifier, UTType.url.identifier, UTType.plainText.identifier],
+                    isTargeted: shelfDropTargetBinding,
+                    perform: viewModel.ingestShelfDrop
+                )
+        }
     }
 
     private var surface: some View {
@@ -104,37 +114,117 @@ struct NookBarOverlayView: View {
         VStack(spacing: 0) {
             expandedHeader
 
-            VStack(alignment: .leading, spacing: 14) {
-                Spacer()
+            VStack(spacing: 12) {
+                HStack(spacing: 12) {
+                    shelfDropPad
+                    batterySummary
+                }
 
-                HStack(spacing: 16) {
-                    Image(systemName: batteryMonitor.status.symbolName)
-                        .font(.system(size: 30, weight: .medium))
-                        .foregroundStyle(
-                            batteryMonitor.status.isCharging
-                                ? Color(red: 0.43, green: 0.86, blue: 0.69)
-                                : .white
-                        )
+                shelfList
+            }
+            .padding(14)
+        }
+    }
 
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(batteryMonitor.status.chargePercentage.map { "\($0)%" } ?? "Battery")
-                            .font(.title3.weight(.semibold))
-                            .foregroundStyle(.white)
-                        Text(batteryMonitor.status.detailLabel)
-                            .foregroundStyle(.white.opacity(0.72))
+    private var shelfDropPad: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Image(systemName: viewModel.isShelfDropTargeted ? "tray.and.arrow.down.fill" : "tray.and.arrow.down")
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(shelfAccent)
+            Text(viewModel.isShelfDropTargeted ? "Release to add" : "Drop Pad")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+            Text("Files, links, or text")
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.62))
+        }
+        .frame(maxWidth: .infinity, minHeight: 82, alignment: .leading)
+        .padding(.horizontal, 13)
+        .background {
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                .fill(shelfAccent.opacity(viewModel.isShelfDropTargeted ? 0.27 : 0.11))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 15, style: .continuous)
+                        .strokeBorder(shelfAccent.opacity(viewModel.isShelfDropTargeted ? 0.9 : 0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                }
+        }
+        .scaleEffect(viewModel.isShelfDropTargeted ? 1.02 : 1)
+        .animation(reduceMotion ? .easeOut(duration: 0.1) : .spring(response: 0.28, dampingFraction: 0.76), value: viewModel.isShelfDropTargeted)
+    }
+
+    private var batterySummary: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Image(systemName: batteryMonitor.status.symbolName)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(batteryAccent)
+            Text(batteryMonitor.status.chargePercentage.map { "\($0)%" } ?? "Battery")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+            Text(batteryMonitor.status.isCharging ? "Charging" : "Power status")
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.62))
+        }
+        .frame(maxWidth: .infinity, minHeight: 82, alignment: .leading)
+        .padding(.horizontal, 13)
+        .background {
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                .fill(.white.opacity(0.07))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 15, style: .continuous)
+                        .strokeBorder(.white.opacity(0.13), lineWidth: 0.8)
+                }
+        }
+    }
+
+    private var shelfList: some View {
+        Group {
+            if viewModel.shelfItems.isEmpty {
+                Label("Your temporary shelf is empty", systemImage: "sparkles")
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.65))
+                    .frame(maxWidth: .infinity, minHeight: 52)
+            } else {
+                VStack(spacing: 5) {
+                    ForEach(viewModel.shelfItems.suffix(2)) { item in
+                        Button {
+                            viewModel.performShelfAction(for: item)
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: item.kind.symbolName)
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(shelfAccent)
+                                    .frame(width: 16)
+                                Text(item.title)
+                                    .font(.caption.weight(.medium))
+                                    .foregroundStyle(.white)
+                                    .lineLimit(1)
+                                Spacer(minLength: 8)
+                                Text(item.subtitle)
+                                    .font(.caption2)
+                                    .foregroundStyle(.white.opacity(0.52))
+                                Image(systemName: item.kind == .text ? "doc.on.doc" : "arrow.up.forward")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(.white.opacity(0.45))
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("\(item.kind.actionLabel): \(item.title)")
+                        .padding(.horizontal, 10)
+                        .frame(maxWidth: .infinity, minHeight: 27)
+                        .background(.white.opacity(0.06), in: Capsule())
                     }
                 }
-
-                if let percentage = batteryMonitor.status.chargePercentage {
-                    ProgressView(value: Double(percentage), total: 100)
-                        .tint(batteryMonitor.status.isCharging ? Color(red: 0.43, green: 0.86, blue: 0.69) : .white)
-                }
-
-                Spacer()
+                .frame(maxWidth: .infinity, minHeight: 52)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 20)
+
+            if let message = viewModel.shelfActionMessage {
+                Label(message, systemImage: "checkmark.circle.fill")
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(shelfAccent)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+            }
         }
+        .animation(reduceMotion ? .easeOut(duration: 0.1) : .easeInOut(duration: 0.18), value: viewModel.shelfActionMessage)
     }
 
     private var expandedHeader: some View {
@@ -184,6 +274,13 @@ struct NookBarOverlayView: View {
         NookBarSurfaceMetrics.forPresentation(viewModel.presentation)
     }
 
+    private var shelfDropTargetBinding: Binding<Bool> {
+        Binding(
+            get: { viewModel.isShelfDropTargeted },
+            set: viewModel.updateShelfDropTargeted
+        )
+    }
+
     private var surfaceShape: UnevenRoundedRectangle {
         UnevenRoundedRectangle(
             topLeadingRadius: metrics.topCornerRadius,
@@ -210,6 +307,14 @@ struct NookBarOverlayView: View {
 
     private var headerFallbackColor: Color {
         Color(red: 0.08, green: 0.11, blue: 0.12)
+    }
+
+    private var shelfAccent: Color {
+        Color(red: 0.95, green: 0.72, blue: 0.36)
+    }
+
+    private var batteryAccent: Color {
+        batteryMonitor.status.isCharging ? Color(red: 0.43, green: 0.86, blue: 0.69) : .white
     }
 
     private var usesAccessibleFallback: Bool {
