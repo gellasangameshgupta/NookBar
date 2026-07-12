@@ -62,25 +62,6 @@ final class OverlayViewModelTests: XCTestCase {
         XCTAssertEqual(viewModel.presentation, .expanded)
     }
 
-    func testShelfActionPublishesCompletionFeedback() {
-        let dispatcher = TestShelfItemActionDispatcher(result: .copied)
-        let viewModel = OverlayViewModel(
-            preferences: AppPreferences(store: InMemoryPreferencesStore()),
-            shelfItemActionDispatcher: dispatcher
-        )
-        let item = ShelfItem(
-            id: UUID(),
-            kind: .text,
-            title: "Meeting notes",
-            subtitle: "Text",
-            payload: .text("Meeting notes")
-        )
-
-        viewModel.performShelfAction(for: item)
-
-        XCTAssertEqual(dispatcher.performedItems, [item])
-        XCTAssertEqual(viewModel.shelfActionMessage, "Copied text")
-    }
 }
 
 private final class InMemoryPreferencesStore: PreferencesStore {
@@ -118,19 +99,5 @@ private final class InMemoryPreferencesStore: PreferencesStore {
 
     func set(_ value: String?, forKey defaultName: String) {
         strings[defaultName] = value
-    }
-}
-
-private final class TestShelfItemActionDispatcher: ShelfItemActionPerforming {
-    let result: ShelfItemActionResult
-    private(set) var performedItems: [ShelfItem] = []
-
-    init(result: ShelfItemActionResult) {
-        self.result = result
-    }
-
-    func performAction(for item: ShelfItem) -> ShelfItemActionResult {
-        performedItems.append(item)
-        return result
     }
 }

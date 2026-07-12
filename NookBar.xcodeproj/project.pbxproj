@@ -25,6 +25,7 @@
 		52DD9EE0E24EB187D3ED3FDC /* AppPreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45DCDAE668A7C7D261F91918 /* AppPreferencesTests.swift */; };
 		5D35A6EC9D29C14195F6370D /* ShelfItemActionDispatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C7EF358E67128730B8ACD79 /* ShelfItemActionDispatcherTests.swift */; };
 		63BF475419E90619711F5B21 /* ShelfDropIngestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 732283C6AF3DD946F599995F /* ShelfDropIngestion.swift */; };
+		656A4BA3A26832D942A48CAD /* ShelfPersistenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71E7E5179FAD093C9E2271E0 /* ShelfPersistenceService.swift */; };
 		6BE9D61E06D7CFD3C5D6A6DC /* NookBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A571104D9B150F252C5FCBC /* NookBarPanel.swift */; };
 		73CDCD5B55F2046C5CCD425D /* NookBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114305291DDC086A12194EE3 /* NookBarApp.swift */; };
 		81BCA1E80F55965F76D0D0CE /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CAEF373D2449D84551A5E9D /* AppPreferences.swift */; };
@@ -39,7 +40,9 @@
 		B5971BCC67A76A061FF8CF0C /* OverlayGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81CFED668D00C0B19F6C8642 /* OverlayGeometry.swift */; };
 		BEB908F1BBC9CD009B92F887 /* ShelfItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E22430AF5DA342D4774AECD3 /* ShelfItem.swift */; };
 		C5C3A69DF0E31A34A658CD06 /* BatteryStatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5474847E57E63C9A344B7F2 /* BatteryStatusTests.swift */; };
+		C7E370002639A35BDABDF923 /* ShelfStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78402AFBC1E441FBE95921A7 /* ShelfStore.swift */; };
 		C8B265E14CFDCB55CC9B84B4 /* OverlayState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B75E3693B2FD9365EC4D964 /* OverlayState.swift */; };
+		D60EFACFD77EF3E6E55AC9DF /* ShelfPersistenceServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BBB593FEEDF71BFB979A7FD /* ShelfPersistenceServiceTests.swift */; };
 		D6E88E64CF45526B19554E50 /* DisplayPickerOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6666C641B6DC03AA9C432BD /* DisplayPickerOption.swift */; };
 		EAD153CBF5453D0756AC1D43 /* NookBarSurfaceMetricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E84094F97BF858AEF1A0362 /* NookBarSurfaceMetricsTests.swift */; };
 		ED9E2B080FF6052BF23F55E1 /* BatteryStatusMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FDDDE26956CCDFE35BA00B9 /* BatteryStatusMonitor.swift */; };
@@ -72,7 +75,10 @@
 		5E5B75CEDEE6D7D62B382216 /* ShelfItemActionDispatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfItemActionDispatcher.swift; sourceTree = "<group>"; };
 		6CAEF373D2449D84551A5E9D /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
 		6DC3572C69F21B08DF6620F1 /* OverlayGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayGeometryTests.swift; sourceTree = "<group>"; };
+		71E7E5179FAD093C9E2271E0 /* ShelfPersistenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfPersistenceService.swift; sourceTree = "<group>"; };
 		732283C6AF3DD946F599995F /* ShelfDropIngestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfDropIngestion.swift; sourceTree = "<group>"; };
+		78402AFBC1E441FBE95921A7 /* ShelfStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfStore.swift; sourceTree = "<group>"; };
+		7BBB593FEEDF71BFB979A7FD /* ShelfPersistenceServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfPersistenceServiceTests.swift; sourceTree = "<group>"; };
 		7EB48A22C694A568CB1CB303 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
 		81CFED668D00C0B19F6C8642 /* OverlayGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayGeometry.swift; sourceTree = "<group>"; };
 		87CC902FFE54F2D5E16A4126 /* NookBarOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarOverlayView.swift; sourceTree = "<group>"; };
@@ -165,6 +171,7 @@
 				E286AA6D19AE29569861B7C1 /* OverlayStateTests.swift */,
 				2C7EF358E67128730B8ACD79 /* ShelfItemActionDispatcherTests.swift */,
 				F223BE30859E7C53CD43FF4B /* ShelfItemNormalizerTests.swift */,
+				7BBB593FEEDF71BFB979A7FD /* ShelfPersistenceServiceTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -219,6 +226,8 @@
 				E22430AF5DA342D4774AECD3 /* ShelfItem.swift */,
 				5E5B75CEDEE6D7D62B382216 /* ShelfItemActionDispatcher.swift */,
 				94186E233D6709FA37EEABE3 /* ShelfItemNormalizer.swift */,
+				71E7E5179FAD093C9E2271E0 /* ShelfPersistenceService.swift */,
+				78402AFBC1E441FBE95921A7 /* ShelfStore.swift */,
 			);
 			path = Shelf;
 			sourceTree = "<group>";
@@ -332,6 +341,7 @@
 				12C13FB005B1C9DC2E43223C /* OverlayStateTests.swift in Sources */,
 				5D35A6EC9D29C14195F6370D /* ShelfItemActionDispatcherTests.swift in Sources */,
 				9919DF47A10B1B76A5E66484 /* ShelfItemNormalizerTests.swift in Sources */,
+				D60EFACFD77EF3E6E55AC9DF /* ShelfPersistenceServiceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -363,6 +373,8 @@
 				BEB908F1BBC9CD009B92F887 /* ShelfItem.swift in Sources */,
 				30C002A77C0252C2CBED49AA /* ShelfItemActionDispatcher.swift in Sources */,
 				123D10E1A880B1BFF284E7A9 /* ShelfItemNormalizer.swift in Sources */,
+				656A4BA3A26832D942A48CAD /* ShelfPersistenceService.swift in Sources */,
+				C7E370002639A35BDABDF923 /* ShelfStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

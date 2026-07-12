@@ -19,7 +19,8 @@ enum ShelfItemNormalizer {
                 kind: .file,
                 title: url.lastPathComponent,
                 subtitle: ShelfItemKind.file.label,
-                payload: .file(url)
+                payload: .file(url),
+                fileBookmarkData: nil
             )
 
         case let .link(url):
@@ -32,7 +33,8 @@ enum ShelfItemNormalizer {
                 kind: .link,
                 title: url.host(percentEncoded: false) ?? url.absoluteString,
                 subtitle: ShelfItemKind.link.label,
-                payload: .link(url)
+                payload: .link(url),
+                fileBookmarkData: nil
             )
 
         case let .text(text):
@@ -50,7 +52,8 @@ enum ShelfItemNormalizer {
                 kind: .text,
                 title: abbreviated(normalizedText),
                 subtitle: ShelfItemKind.text.label,
-                payload: .text(normalizedText)
+                payload: .text(normalizedText),
+                fileBookmarkData: nil
             )
         }
     }

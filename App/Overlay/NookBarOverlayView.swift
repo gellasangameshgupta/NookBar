@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 struct NookBarOverlayView: View {
     @ObservedObject var viewModel: OverlayViewModel
     @ObservedObject var batteryMonitor: BatteryStatusMonitor
+    @ObservedObject var shelfStore: ShelfStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
@@ -178,19 +179,19 @@ struct NookBarOverlayView: View {
 
     private var shelfList: some View {
         Group {
-            if viewModel.shelfItems.isEmpty {
-                Label("Your temporary shelf is empty", systemImage: "sparkles")
+            if shelfStore.items.isEmpty {
+                Label("Your shelf is empty", systemImage: "sparkles")
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.65))
                     .frame(maxWidth: .infinity, minHeight: 52)
             } else {
                 VStack(spacing: 5) {
-                    ForEach(viewModel.shelfItems.suffix(2)) { item in
+                    ForEach(shelfStore.items.suffix(2)) { item in
                         Button {
-                            viewModel.performShelfAction(for: item)
+                            shelfStore.performAction(for: item)
                         } label: {
                             HStack(spacing: 8) {
-                                Image(systemName: item.kind.symbolName)
+                                Image(systemName: item.isAvailable ? item.kind.symbolName : "exclamationmark.triangle")
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(shelfAccent)
                                     .frame(width: 16)
@@ -208,7 +209,9 @@ struct NookBarOverlayView: View {
                             }
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("\(item.kind.actionLabel): \(item.title)")
+                        .accessibilityLabel(item.isAvailable ? "\(item.kind.actionLabel): \(item.title)" : "Reconnect file: \(item.title)")
+                        .disabled(!item.isAvailable)
+                        .opacity(item.isAvailable ? 1 : 0.55)
                         .padding(.horizontal, 10)
                         .frame(maxWidth: .infinity, minHeight: 27)
                         .background(.white.opacity(0.06), in: Capsule())
@@ -217,14 +220,14 @@ struct NookBarOverlayView: View {
                 .frame(maxWidth: .infinity, minHeight: 52)
             }
 
-            if let message = viewModel.shelfActionMessage {
+            if let message = shelfStore.actionMessage {
                 Label(message, systemImage: "checkmark.circle.fill")
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(shelfAccent)
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
         }
-        .animation(reduceMotion ? .easeOut(duration: 0.1) : .easeInOut(duration: 0.18), value: viewModel.shelfActionMessage)
+        .animation(reduceMotion ? .easeOut(duration: 0.1) : .easeInOut(duration: 0.18), value: shelfStore.actionMessage)
     }
 
     private var expandedHeader: some View {
