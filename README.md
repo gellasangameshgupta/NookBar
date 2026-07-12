@@ -10,6 +10,7 @@ NookBar is a macOS top-edge companion: a compact, non-activating surface that ex
 - Uses Liquid Glass on macOS 26 when available, with accessible material and high-contrast fallbacks on earlier systems.
 - Shows live internal-battery percentage and charging state, with immediate macOS power-source updates and a polling fallback.
 - Provides a persistent Drop Pad for files, HTTP(S) links, and text; dragging an accepted item over compact NookBar opens the pad before release. Text and links survive restarts as values, while files use security-scoped bookmarks to retain access. If a file can no longer be resolved, its Shelf row remains visible as a disabled “Reconnect file” item instead of disappearing.
+- Lets you manage Shelf items from the expanded surface: share any item, Quick Look and reveal available files, reconnect missing files, drag items back out, or remove any item.
 
 ## Requirements
 

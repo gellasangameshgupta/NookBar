@@ -187,9 +187,10 @@ struct NookBarOverlayView: View {
             } else {
                 VStack(spacing: 5) {
                     ForEach(shelfStore.items.suffix(2)) { item in
-                        Button {
-                            shelfStore.performAction(for: item)
-                        } label: {
+                        HStack(spacing: 4) {
+                            Button {
+                                shelfStore.performAction(for: item)
+                            } label: {
                             HStack(spacing: 8) {
                                 Image(systemName: item.isAvailable ? item.kind.symbolName : "exclamationmark.triangle")
                                     .font(.caption.weight(.semibold))
@@ -207,14 +208,48 @@ struct NookBarOverlayView: View {
                                     .font(.caption2.weight(.semibold))
                                     .foregroundStyle(.white.opacity(0.45))
                             }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(item.isAvailable ? "\(item.kind.actionLabel): \(item.title)" : "Reconnect file: \(item.title)")
+                            .disabled(!item.isAvailable)
+
+                            Menu {
+                                Button("Share…") {
+                                    shelfStore.share(item)
+                                }
+                                if item.kind == .file {
+                                    if item.isAvailable {
+                                        Button("Quick Look") {
+                                            shelfStore.preview(item)
+                                        }
+                                        Button("Reveal in Finder") {
+                                            shelfStore.reveal(item)
+                                        }
+                                    } else {
+                                        Button("Reconnect File…") {
+                                            shelfStore.reconnect(item)
+                                        }
+                                    }
+                                }
+                                Divider()
+                                Button("Remove from Shelf", role: .destructive) {
+                                    shelfStore.remove(item)
+                                }
+                            } label: {
+                                Image(systemName: "ellipsis.circle")
+                                    .font(.caption)
+                                    .foregroundStyle(.white.opacity(0.58))
+                            }
+                            .menuStyle(.borderlessButton)
+                            .accessibilityLabel("Manage \(item.title)")
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(item.isAvailable ? "\(item.kind.actionLabel): \(item.title)" : "Reconnect file: \(item.title)")
-                        .disabled(!item.isAvailable)
                         .opacity(item.isAvailable ? 1 : 0.55)
                         .padding(.horizontal, 10)
                         .frame(maxWidth: .infinity, minHeight: 27)
                         .background(.white.opacity(0.06), in: Capsule())
+                        .onDrag {
+                            shelfStore.dragProvider(for: item)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, minHeight: 52)
