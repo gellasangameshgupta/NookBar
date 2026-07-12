@@ -62,6 +62,23 @@ final class OverlayViewModelTests: XCTestCase {
         XCTAssertEqual(viewModel.presentation, .expanded)
     }
 
+    func testMirrorRemainsVisibleWhenTheOverlayCollapses() {
+        let viewModel = OverlayViewModel(preferences: AppPreferences(store: InMemoryPreferencesStore()))
+
+        viewModel.showMirror()
+        viewModel.toggle()
+        XCTAssertEqual(viewModel.presentation, .expanded)
+
+        viewModel.collapse()
+
+        XCTAssertEqual(viewModel.presentation, .compact)
+        XCTAssertTrue(viewModel.isMirrorVisible)
+
+        viewModel.hideMirror()
+
+        XCTAssertFalse(viewModel.isMirrorVisible)
+    }
+
 }
 
 private final class InMemoryPreferencesStore: PreferencesStore {

@@ -5,6 +5,8 @@ final class OverlayCoordinator {
     private let batteryMonitor: BatteryStatusMonitor
     private let preferences: AppPreferences
     private let shelfStore: ShelfStore
+    private let calendarMonitor: CalendarStatusMonitor
+    private let cameraMonitor: CameraMirrorMonitor
     private var controllers: [String: OverlayWindowController] = [:]
     private var displaySelectionObserver: AnyCancellable?
     private var screenObserver: NSObjectProtocol?
@@ -13,15 +15,21 @@ final class OverlayCoordinator {
     init(
         preferences: AppPreferences,
         batteryMonitor: BatteryStatusMonitor = BatteryStatusMonitor(),
-        shelfStore: ShelfStore = ShelfStore()
+        shelfStore: ShelfStore = ShelfStore(),
+        calendarMonitor: CalendarStatusMonitor = CalendarStatusMonitor(),
+        cameraMonitor: CameraMirrorMonitor = CameraMirrorMonitor()
     ) {
         self.preferences = preferences
         self.batteryMonitor = batteryMonitor
         self.shelfStore = shelfStore
+        self.calendarMonitor = calendarMonitor
+        self.cameraMonitor = cameraMonitor
     }
 
     func start() {
         batteryMonitor.start()
+        calendarMonitor.refresh()
+        cameraMonitor.refresh()
         observeDisplaySelectionIfNeeded()
 
         guard screenObserver == nil else {
@@ -42,6 +50,7 @@ final class OverlayCoordinator {
 
     func stop() {
         batteryMonitor.stop()
+        cameraMonitor.stopMirror()
         scheduledReload?.cancel()
         scheduledReload = nil
         displaySelectionObserver?.cancel()
@@ -76,7 +85,9 @@ final class OverlayCoordinator {
                     screen: target.screen,
                     preferences: preferences,
                     batteryMonitor: batteryMonitor,
-                    shelfStore: shelfStore
+                    shelfStore: shelfStore,
+                    calendarMonitor: calendarMonitor,
+                    cameraMonitor: cameraMonitor
                 )
                 controllers[target.identifier] = controller
                 controller.show()
