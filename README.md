@@ -1,0 +1,38 @@
+# NookBar
+
+NookBar is a macOS top-edge companion: a compact, non-activating surface that expands into a lightweight system-status space without becoming a traditional window.
+
+## Current capabilities
+
+- Stays available from the menu bar after its settings window closes.
+- Renders a top-centred surface on all displays or a selected display, using stable display UUIDs.
+- Expands from hover or click with configurable hover delay and reversible animation.
+- Uses Liquid Glass on macOS 26 when available, with accessible material and high-contrast fallbacks on earlier systems.
+- Shows live internal-battery percentage and charging state, with immediate macOS power-source updates and a polling fallback.
+
+## Requirements
+
+- macOS 14 or later
+- Xcode 26 or later
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen) 2.44 or later
+
+## Build and test
+
+```sh
+xcodegen generate
+xcodebuild -project NookBar.xcodeproj -scheme NookBar -destination 'platform=macOS' test
+```
+
+The generated app is available at `build/` or the Derived Data path chosen by Xcode.
+
+## Development workflow
+
+Work is intentionally incremental. Each approved feature is developed on its own `codex/feature-*` branch, verified with focused tests and the full suite, then documented in [the behavior matrix](Documentation/BEHAVIOR-MATRIX.md).
+
+## Product boundary
+
+NookBar has its own code, visual design, copy, tests, and product identity. It does not include third-party assets, credentials, signing material, update infrastructure, or restricted content from any reference application.
+
+## License
+
+NookBar is licensed under the [GNU General Public License v3.0](LICENSE).

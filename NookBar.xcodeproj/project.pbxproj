@@ -1,0 +1,570 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0131FB387A5CF016A642168E /* HoverTransition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 123ACC02297C3A808AA0A45E /* HoverTransition.swift */; };
+		03445A2D738532376D8ACA61 /* DisplayPanelReconciliation.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2AB35CE144B5F09DFFFED3D /* DisplayPanelReconciliation.swift */; };
+		112673D5A6A0D0201D2561DB /* DisplaySelectionPickerOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F148EF60EB7AC47020AE205 /* DisplaySelectionPickerOptionsTests.swift */; };
+		12C13FB005B1C9DC2E43223C /* OverlayStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E286AA6D19AE29569861B7C1 /* OverlayStateTests.swift */; };
+		171E658BE9CA10BAFED435A2 /* OverlayGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DC3572C69F21B08DF6620F1 /* OverlayGeometryTests.swift */; };
+		1AC2635E2397546DFB069916 /* OverlayViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09755201D3824EB7EEE7781 /* OverlayViewModel.swift */; };
+		2B38B1CA634177B1649293A2 /* OverlayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34C6648E0F8567BEE7A0A40E /* OverlayCoordinator.swift */; };
+		2C5EFCA3B41D45A5A6EFF8F3 /* DisplayPanelReconciliationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CE2E55F74DFF02F4B0740F7 /* DisplayPanelReconciliationTests.swift */; };
+		2E75F1FB86F4D1D6B44CB011 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A665C32FDE776E0EB73B52 /* SettingsView.swift */; };
+		3D0F323D05762801A28F364F /* NookBarSurfaceMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB9B52CA6622803FEB1798A0 /* NookBarSurfaceMetrics.swift */; };
+		3E1AD541A8D37703DF730806 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7EB48A22C694A568CB1CB303 /* IOKit.framework */; };
+		41883371C55B33E4AC9D12D1 /* NookBarMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D42F476DD71BE4627416576 /* NookBarMenu.swift */; };
+		4CE8F70DBC0088AE464DD438 /* NookBarOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87CC902FFE54F2D5E16A4126 /* NookBarOverlayView.swift */; };
+		52DD9EE0E24EB187D3ED3FDC /* AppPreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45DCDAE668A7C7D261F91918 /* AppPreferencesTests.swift */; };
+		6BE9D61E06D7CFD3C5D6A6DC /* NookBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A571104D9B150F252C5FCBC /* NookBarPanel.swift */; };
+		73CDCD5B55F2046C5CCD425D /* NookBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114305291DDC086A12194EE3 /* NookBarApp.swift */; };
+		81BCA1E80F55965F76D0D0CE /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CAEF373D2449D84551A5E9D /* AppPreferences.swift */; };
+		854C06853B9CBF675D442CFA /* DisplaySelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15C363B63F7B026816227D2B /* DisplaySelection.swift */; };
+		872EA38175BDE2D1221322B8 /* BatteryStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484A63D9038CC275D7F14677 /* BatteryStatus.swift */; };
+		9478BB8D0792B1F0223416CB /* OverlayWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD1E2DFC046798B4C5CE717 /* OverlayWindowController.swift */; };
+		953EC8D2B7F1D12BE8460650 /* HoverTransitionPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C8657CF61CDB30F978F116 /* HoverTransitionPlannerTests.swift */; };
+		972887AAF81357DE8375115E /* NookBarAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBA1FB6CAE51A55AD4F1EAFF /* NookBarAppDelegate.swift */; };
+		A235211C97A0B870481D18D8 /* NookBarAppDelegateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64E9F8600175C169E13A143 /* NookBarAppDelegateTests.swift */; };
+		AD480895A7F3F27D75FBAE9C /* DisplayRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0191FF03DA5729A92AED7FF7 /* DisplayRegistry.swift */; };
+		B5971BCC67A76A061FF8CF0C /* OverlayGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81CFED668D00C0B19F6C8642 /* OverlayGeometry.swift */; };
+		C5C3A69DF0E31A34A658CD06 /* BatteryStatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5474847E57E63C9A344B7F2 /* BatteryStatusTests.swift */; };
+		C8B265E14CFDCB55CC9B84B4 /* OverlayState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B75E3693B2FD9365EC4D964 /* OverlayState.swift */; };
+		D6E88E64CF45526B19554E50 /* DisplayPickerOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6666C641B6DC03AA9C432BD /* DisplayPickerOption.swift */; };
+		EAD153CBF5453D0756AC1D43 /* NookBarSurfaceMetricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E84094F97BF858AEF1A0362 /* NookBarSurfaceMetricsTests.swift */; };
+		ED9E2B080FF6052BF23F55E1 /* BatteryStatusMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FDDDE26956CCDFE35BA00B9 /* BatteryStatusMonitor.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		12840558D8DA9AFB6F3FD4DB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7AC869E0E9135A729BE4964A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 04B5B5A1F554F6283FB172C6;
+			remoteInfo = NookBar;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0191FF03DA5729A92AED7FF7 /* DisplayRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayRegistry.swift; sourceTree = "<group>"; };
+		114305291DDC086A12194EE3 /* NookBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarApp.swift; sourceTree = "<group>"; };
+		123ACC02297C3A808AA0A45E /* HoverTransition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverTransition.swift; sourceTree = "<group>"; };
+		15C363B63F7B026816227D2B /* DisplaySelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplaySelection.swift; sourceTree = "<group>"; };
+		1A71B82EADCEF00AA17EBC2A /* NookBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NookBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2CE2E55F74DFF02F4B0740F7 /* DisplayPanelReconciliationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayPanelReconciliationTests.swift; sourceTree = "<group>"; };
+		2E84094F97BF858AEF1A0362 /* NookBarSurfaceMetricsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarSurfaceMetricsTests.swift; sourceTree = "<group>"; };
+		34C6648E0F8567BEE7A0A40E /* OverlayCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayCoordinator.swift; sourceTree = "<group>"; };
+		3E0C831C3A5D4F47233D5224 /* NookBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NookBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3FDDDE26956CCDFE35BA00B9 /* BatteryStatusMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryStatusMonitor.swift; sourceTree = "<group>"; };
+		45DCDAE668A7C7D261F91918 /* AppPreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferencesTests.swift; sourceTree = "<group>"; };
+		484A63D9038CC275D7F14677 /* BatteryStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryStatus.swift; sourceTree = "<group>"; };
+		6CAEF373D2449D84551A5E9D /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		6DC3572C69F21B08DF6620F1 /* OverlayGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayGeometryTests.swift; sourceTree = "<group>"; };
+		7EB48A22C694A568CB1CB303 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		81CFED668D00C0B19F6C8642 /* OverlayGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayGeometry.swift; sourceTree = "<group>"; };
+		87CC902FFE54F2D5E16A4126 /* NookBarOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarOverlayView.swift; sourceTree = "<group>"; };
+		9A571104D9B150F252C5FCBC /* NookBarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarPanel.swift; sourceTree = "<group>"; };
+		9B75E3693B2FD9365EC4D964 /* OverlayState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayState.swift; sourceTree = "<group>"; };
+		9D42F476DD71BE4627416576 /* NookBarMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarMenu.swift; sourceTree = "<group>"; };
+		9F148EF60EB7AC47020AE205 /* DisplaySelectionPickerOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplaySelectionPickerOptionsTests.swift; sourceTree = "<group>"; };
+		A7C8657CF61CDB30F978F116 /* HoverTransitionPlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverTransitionPlannerTests.swift; sourceTree = "<group>"; };
+		B5474847E57E63C9A344B7F2 /* BatteryStatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryStatusTests.swift; sourceTree = "<group>"; };
+		C6666C641B6DC03AA9C432BD /* DisplayPickerOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayPickerOption.swift; sourceTree = "<group>"; };
+		C6A665C32FDE776E0EB73B52 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		D2AB35CE144B5F09DFFFED3D /* DisplayPanelReconciliation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayPanelReconciliation.swift; sourceTree = "<group>"; };
+		DB9B52CA6622803FEB1798A0 /* NookBarSurfaceMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarSurfaceMetrics.swift; sourceTree = "<group>"; };
+		DBA1FB6CAE51A55AD4F1EAFF /* NookBarAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarAppDelegate.swift; sourceTree = "<group>"; };
+		E09755201D3824EB7EEE7781 /* OverlayViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayViewModel.swift; sourceTree = "<group>"; };
+		E286AA6D19AE29569861B7C1 /* OverlayStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayStateTests.swift; sourceTree = "<group>"; };
+		F64E9F8600175C169E13A143 /* NookBarAppDelegateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarAppDelegateTests.swift; sourceTree = "<group>"; };
+		FFD1E2DFC046798B4C5CE717 /* OverlayWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindowController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		79169AC07B8A87FB8AC94116 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E1AD541A8D37703DF730806 /* IOKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		08560D8200DFFF6994BDE3D7 = {
+			isa = PBXGroup;
+			children = (
+				F3AC179C54F274FC2DD1A668 /* App */,
+				640B4FC8D4BF056FFFD5A420 /* Tests */,
+				1ED712AD4D9953ADC58D7648 /* Frameworks */,
+				8AADE5F778F861DD8A84A157 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1ED712AD4D9953ADC58D7648 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				7EB48A22C694A568CB1CB303 /* IOKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		26E753C1397A8E5C646109D3 /* Overlay */ = {
+			isa = PBXGroup;
+			children = (
+				123ACC02297C3A808AA0A45E /* HoverTransition.swift */,
+				87CC902FFE54F2D5E16A4126 /* NookBarOverlayView.swift */,
+				9A571104D9B150F252C5FCBC /* NookBarPanel.swift */,
+				DB9B52CA6622803FEB1798A0 /* NookBarSurfaceMetrics.swift */,
+				34C6648E0F8567BEE7A0A40E /* OverlayCoordinator.swift */,
+				81CFED668D00C0B19F6C8642 /* OverlayGeometry.swift */,
+				9B75E3693B2FD9365EC4D964 /* OverlayState.swift */,
+				E09755201D3824EB7EEE7781 /* OverlayViewModel.swift */,
+				FFD1E2DFC046798B4C5CE717 /* OverlayWindowController.swift */,
+			);
+			path = Overlay;
+			sourceTree = "<group>";
+		};
+		63A8B489F5D88B1EBD7648E2 /* Battery */ = {
+			isa = PBXGroup;
+			children = (
+				484A63D9038CC275D7F14677 /* BatteryStatus.swift */,
+				3FDDDE26956CCDFE35BA00B9 /* BatteryStatusMonitor.swift */,
+			);
+			path = Battery;
+			sourceTree = "<group>";
+		};
+		640B4FC8D4BF056FFFD5A420 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				45DCDAE668A7C7D261F91918 /* AppPreferencesTests.swift */,
+				B5474847E57E63C9A344B7F2 /* BatteryStatusTests.swift */,
+				2CE2E55F74DFF02F4B0740F7 /* DisplayPanelReconciliationTests.swift */,
+				9F148EF60EB7AC47020AE205 /* DisplaySelectionPickerOptionsTests.swift */,
+				A7C8657CF61CDB30F978F116 /* HoverTransitionPlannerTests.swift */,
+				F64E9F8600175C169E13A143 /* NookBarAppDelegateTests.swift */,
+				2E84094F97BF858AEF1A0362 /* NookBarSurfaceMetricsTests.swift */,
+				6DC3572C69F21B08DF6620F1 /* OverlayGeometryTests.swift */,
+				E286AA6D19AE29569861B7C1 /* OverlayStateTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		65C103E77F67DF00528ED093 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				9D42F476DD71BE4627416576 /* NookBarMenu.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		7AEC4ADC896B1CF1AEA74263 /* Displays */ = {
+			isa = PBXGroup;
+			children = (
+				D2AB35CE144B5F09DFFFED3D /* DisplayPanelReconciliation.swift */,
+				C6666C641B6DC03AA9C432BD /* DisplayPickerOption.swift */,
+				0191FF03DA5729A92AED7FF7 /* DisplayRegistry.swift */,
+			);
+			path = Displays;
+			sourceTree = "<group>";
+		};
+		8AADE5F778F861DD8A84A157 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3E0C831C3A5D4F47233D5224 /* NookBar.app */,
+				1A71B82EADCEF00AA17EBC2A /* NookBarTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9567944941B619878B3C5DA2 /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				6CAEF373D2449D84551A5E9D /* AppPreferences.swift */,
+			);
+			path = Preferences;
+			sourceTree = "<group>";
+		};
+		A87F5C890D8B4BD84FBC8F7B /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				C6A665C32FDE776E0EB73B52 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		F3AC179C54F274FC2DD1A668 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				114305291DDC086A12194EE3 /* NookBarApp.swift */,
+				DBA1FB6CAE51A55AD4F1EAFF /* NookBarAppDelegate.swift */,
+				63A8B489F5D88B1EBD7648E2 /* Battery */,
+				7AEC4ADC896B1CF1AEA74263 /* Displays */,
+				F41CC8FE578211507848A63D /* Domain */,
+				65C103E77F67DF00528ED093 /* MenuBar */,
+				26E753C1397A8E5C646109D3 /* Overlay */,
+				9567944941B619878B3C5DA2 /* Preferences */,
+				A87F5C890D8B4BD84FBC8F7B /* Settings */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F41CC8FE578211507848A63D /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				15C363B63F7B026816227D2B /* DisplaySelection.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		04B5B5A1F554F6283FB172C6 /* NookBar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 837DD6518F4A2704B64ED622 /* Build configuration list for PBXNativeTarget "NookBar" */;
+			buildPhases = (
+				8F011F82927BDB56FEF6387D /* Sources */,
+				79169AC07B8A87FB8AC94116 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NookBar;
+			packageProductDependencies = (
+			);
+			productName = NookBar;
+			productReference = 3E0C831C3A5D4F47233D5224 /* NookBar.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B3C6C2DCD0F9ADBDE9077BF4 /* NookBarTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9004AD09E5925CD6F39F8E31 /* Build configuration list for PBXNativeTarget "NookBarTests" */;
+			buildPhases = (
+				5922B3BE83E0E38DF5AFD851 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				78D8E470A5D480D0349D01F4 /* PBXTargetDependency */,
+			);
+			name = NookBarTests;
+			packageProductDependencies = (
+			);
+			productName = NookBarTests;
+			productReference = 1A71B82EADCEF00AA17EBC2A /* NookBarTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7AC869E0E9135A729BE4964A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = 1890049283704C47CD3989A1 /* Build configuration list for PBXProject "NookBar" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 08560D8200DFFF6994BDE3D7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				04B5B5A1F554F6283FB172C6 /* NookBar */,
+				B3C6C2DCD0F9ADBDE9077BF4 /* NookBarTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5922B3BE83E0E38DF5AFD851 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				52DD9EE0E24EB187D3ED3FDC /* AppPreferencesTests.swift in Sources */,
+				C5C3A69DF0E31A34A658CD06 /* BatteryStatusTests.swift in Sources */,
+				2C5EFCA3B41D45A5A6EFF8F3 /* DisplayPanelReconciliationTests.swift in Sources */,
+				112673D5A6A0D0201D2561DB /* DisplaySelectionPickerOptionsTests.swift in Sources */,
+				953EC8D2B7F1D12BE8460650 /* HoverTransitionPlannerTests.swift in Sources */,
+				A235211C97A0B870481D18D8 /* NookBarAppDelegateTests.swift in Sources */,
+				EAD153CBF5453D0756AC1D43 /* NookBarSurfaceMetricsTests.swift in Sources */,
+				171E658BE9CA10BAFED435A2 /* OverlayGeometryTests.swift in Sources */,
+				12C13FB005B1C9DC2E43223C /* OverlayStateTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F011F82927BDB56FEF6387D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				81BCA1E80F55965F76D0D0CE /* AppPreferences.swift in Sources */,
+				872EA38175BDE2D1221322B8 /* BatteryStatus.swift in Sources */,
+				ED9E2B080FF6052BF23F55E1 /* BatteryStatusMonitor.swift in Sources */,
+				03445A2D738532376D8ACA61 /* DisplayPanelReconciliation.swift in Sources */,
+				D6E88E64CF45526B19554E50 /* DisplayPickerOption.swift in Sources */,
+				AD480895A7F3F27D75FBAE9C /* DisplayRegistry.swift in Sources */,
+				854C06853B9CBF675D442CFA /* DisplaySelection.swift in Sources */,
+				0131FB387A5CF016A642168E /* HoverTransition.swift in Sources */,
+				73CDCD5B55F2046C5CCD425D /* NookBarApp.swift in Sources */,
+				972887AAF81357DE8375115E /* NookBarAppDelegate.swift in Sources */,
+				41883371C55B33E4AC9D12D1 /* NookBarMenu.swift in Sources */,
+				4CE8F70DBC0088AE464DD438 /* NookBarOverlayView.swift in Sources */,
+				6BE9D61E06D7CFD3C5D6A6DC /* NookBarPanel.swift in Sources */,
+				3D0F323D05762801A28F364F /* NookBarSurfaceMetrics.swift in Sources */,
+				2B38B1CA634177B1649293A2 /* OverlayCoordinator.swift in Sources */,
+				B5971BCC67A76A061FF8CF0C /* OverlayGeometry.swift in Sources */,
+				C8B265E14CFDCB55CC9B84B4 /* OverlayState.swift in Sources */,
+				1AC2635E2397546DFB069916 /* OverlayViewModel.swift in Sources */,
+				9478BB8D0792B1F0223416CB /* OverlayWindowController.swift in Sources */,
+				2E75F1FB86F4D1D6B44CB011 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		78D8E470A5D480D0349D01F4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 04B5B5A1F554F6283FB172C6 /* NookBar */;
+			targetProxy = 12840558D8DA9AFB6F3FD4DB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		176585C18ED9DA833F31662E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3644FCB82A581697A3CD3FCB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gellasangamesh.nookbar.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NookBar.app/Contents/MacOS/NookBar";
+			};
+			name = Debug;
+		};
+		39E6CC3237195CA3BEC16F82 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = NookBar;
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gellasangamesh.nookbar;
+				PRODUCT_NAME = NookBar;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		7305D6469191AF62F30FD1E6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D4246E7B0C036AE2058F8548 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = NookBar;
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gellasangamesh.nookbar;
+				PRODUCT_NAME = NookBar;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E3F73FC28610A702A77699D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gellasangamesh.nookbar.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NookBar.app/Contents/MacOS/NookBar";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1890049283704C47CD3989A1 /* Build configuration list for PBXProject "NookBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7305D6469191AF62F30FD1E6 /* Debug */,
+				176585C18ED9DA833F31662E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		837DD6518F4A2704B64ED622 /* Build configuration list for PBXNativeTarget "NookBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4246E7B0C036AE2058F8548 /* Debug */,
+				39E6CC3237195CA3BEC16F82 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9004AD09E5925CD6F39F8E31 /* Build configuration list for PBXNativeTarget "NookBarTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3644FCB82A581697A3CD3FCB /* Debug */,
+				E3F73FC28610A702A77699D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7AC869E0E9135A729BE4964A /* Project object */;
+}
