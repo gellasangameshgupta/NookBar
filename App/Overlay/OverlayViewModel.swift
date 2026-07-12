@@ -5,6 +5,7 @@ final class OverlayViewModel: ObservableObject {
     @Published private(set) var state = OverlayState()
     @Published private(set) var isHovering = false
     @Published private(set) var isShelfDropTargeted = false
+    @Published private(set) var isMirrorVisible = false
 
     private let preferences: AppPreferences
     private let shelfDropIngestion: ShelfDropIngestion
@@ -75,6 +76,14 @@ final class OverlayViewModel: ObservableObject {
     func collapse() {
         cancelPendingHoverTransition()
         state.collapse()
+    }
+
+    func showMirror() {
+        isMirrorVisible = true
+    }
+
+    func hideMirror() {
+        isMirrorVisible = false
     }
 
     func updateShelfDropTargeted(_ isTargeted: Bool) {

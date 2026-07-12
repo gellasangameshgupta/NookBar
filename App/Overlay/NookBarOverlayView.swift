@@ -6,6 +6,8 @@ struct NookBarOverlayView: View {
     @ObservedObject var viewModel: OverlayViewModel
     @ObservedObject var batteryMonitor: BatteryStatusMonitor
     @ObservedObject var shelfStore: ShelfStore
+    @ObservedObject var calendarMonitor: CalendarStatusMonitor
+    @ObservedObject var cameraMonitor: CameraMirrorMonitor
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
@@ -106,6 +108,12 @@ struct NookBarOverlayView: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.white.opacity(0.72))
             }
+            if isCameraActive {
+                Image(systemName: "camera.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(shelfAccent)
+                    .accessibilityLabel("Camera active")
+            }
         }
         .padding(.horizontal, 12)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -117,11 +125,16 @@ struct NookBarOverlayView: View {
 
             VStack(spacing: 12) {
                 HStack(spacing: 12) {
-                    shelfDropPad
+                    if viewModel.isMirrorVisible {
+                        mirrorTile
+                    } else {
+                        shelfDropPad
+                    }
                     batterySummary
                 }
 
                 shelfList
+                calendarSummary
             }
             .padding(14)
         }
@@ -175,6 +188,53 @@ struct NookBarOverlayView: View {
                         .strokeBorder(.white.opacity(0.13), lineWidth: 0.8)
                 }
         }
+    }
+
+    private var mirrorTile: some View {
+        ZStack(alignment: .bottomLeading) {
+            if case .previewing = cameraMonitor.state, let captureSession = cameraMonitor.captureSession {
+                CameraPreviewView(captureSession: captureSession)
+                    .scaleEffect(x: -1, y: 1)
+                    .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+                    .overlay(alignment: .bottomLeading) {
+                        Label("Live mirror", systemImage: "camera.fill")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 4)
+                            .background(.black.opacity(0.46), in: Capsule())
+                            .padding(7)
+                    }
+            } else {
+                mirrorStatus
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 82)
+        .background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+    }
+
+    private var mirrorStatus: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Image(systemName: mirrorStatusSymbol)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(shelfAccent)
+            Text(mirrorStatusTitle)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+            if cameraMonitor.state == .notDetermined {
+                Button("Allow Camera", action: cameraMonitor.startMirror)
+                    .buttonStyle(.borderless)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(shelfAccent)
+            } else {
+                Text(mirrorStatusSubtitle)
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.62))
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .padding(.horizontal, 13)
     }
 
     private var shelfList: some View {
@@ -265,12 +325,48 @@ struct NookBarOverlayView: View {
         .animation(reduceMotion ? .easeOut(duration: 0.1) : .easeInOut(duration: 0.18), value: shelfStore.actionMessage)
     }
 
+    private var calendarSummary: some View {
+        HStack(spacing: 9) {
+            Image(systemName: "calendar")
+                .foregroundStyle(shelfAccent)
+            switch calendarMonitor.accessState {
+            case .authorized:
+                if let event = calendarMonitor.events.first {
+                    Text(event.title).lineLimit(1)
+                    Spacer()
+                    Text(event.startDate, style: .time).foregroundStyle(.white.opacity(0.56))
+                } else {
+                    Text("No more events today").foregroundStyle(.white.opacity(0.65))
+                    Spacer()
+                }
+            case .notDetermined:
+                Text("Calendar is private until enabled").foregroundStyle(.white.opacity(0.65))
+                Spacer()
+                Button("Allow Calendar", action: calendarMonitor.requestAccess)
+                    .buttonStyle(.borderless).foregroundStyle(shelfAccent)
+            case .denied:
+                Text("Calendar access is off").foregroundStyle(.white.opacity(0.65))
+                Spacer()
+            }
+        }
+        .font(.caption)
+        .padding(.horizontal, 10)
+        .frame(maxWidth: .infinity, minHeight: 30)
+        .background(.white.opacity(0.05), in: Capsule())
+    }
+
     private var expandedHeader: some View {
         HStack {
             Label("NookBar", systemImage: "rectangle.topthird.inset.filled")
                 .font(.headline)
                 .foregroundStyle(.white)
             Spacer()
+            Button(action: toggleMirror) {
+                Image(systemName: viewModel.isMirrorVisible ? "camera.fill" : "camera")
+            }
+            .buttonStyle(.borderless)
+            .foregroundStyle(viewModel.isMirrorVisible ? shelfAccent : .white.opacity(0.78))
+            .accessibilityLabel(viewModel.isMirrorVisible ? "Stop Mirror" : "Open Mirror")
             Button(action: viewModel.collapse) {
                 Image(systemName: "chevron.up")
             }
@@ -351,8 +447,76 @@ struct NookBarOverlayView: View {
         Color(red: 0.95, green: 0.72, blue: 0.36)
     }
 
+    private var mirrorStatusSymbol: String {
+        switch cameraMonitor.state {
+        case .denied:
+            "camera.badge.ellipsis"
+        case .unavailable, .failed:
+            "video.slash"
+        default:
+            "camera"
+        }
+    }
+
+    private var mirrorStatusTitle: String {
+        switch cameraMonitor.state {
+        case .notDetermined:
+            "Mirror is private"
+        case .requestingAccess:
+            "Waiting for access"
+        case .ready:
+            "Mirror is ready"
+        case .starting, .previewing:
+            "Starting mirror"
+        case .denied:
+            "Camera access is off"
+        case .unavailable:
+            "Camera unavailable"
+        case .failed:
+            "Couldn’t start mirror"
+        }
+    }
+
+    private var mirrorStatusSubtitle: String {
+        switch cameraMonitor.state {
+        case .requestingAccess:
+            "Respond to the macOS prompt"
+        case .ready:
+            "Choose Mirror again to begin"
+        case .starting, .previewing:
+            "Preparing a local preview"
+        case .denied:
+            "Enable NookBar in Privacy & Security"
+        case .unavailable:
+            "Connect a camera, then try again"
+        case .failed:
+            "Check whether another app is using it"
+        case .notDetermined:
+            ""
+        }
+    }
+
+    private func toggleMirror() {
+        if viewModel.isMirrorVisible {
+            viewModel.hideMirror()
+            cameraMonitor.stopMirror()
+        } else {
+            viewModel.showMirror()
+            cameraMonitor.startMirror()
+        }
+    }
+
     private var batteryAccent: Color {
         batteryMonitor.status.isCharging ? Color(red: 0.43, green: 0.86, blue: 0.69) : .white
+    }
+
+    private var isCameraActive: Bool {
+        switch cameraMonitor.state {
+        case .requestingAccess, .starting, .previewing:
+            true
+        case .notDetermined, .ready, .denied, .unavailable, .failed:
+            false
+        }
     }
 
     private var usesAccessibleFallback: Bool {

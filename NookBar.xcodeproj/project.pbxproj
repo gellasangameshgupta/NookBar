@@ -9,9 +9,11 @@
 /* Begin PBXBuildFile section */
 		0131FB387A5CF016A642168E /* HoverTransition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 123ACC02297C3A808AA0A45E /* HoverTransition.swift */; };
 		03445A2D738532376D8ACA61 /* DisplayPanelReconciliation.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2AB35CE144B5F09DFFFED3D /* DisplayPanelReconciliation.swift */; };
+		05BA3AABCA1295ED8290249E /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61E07A96EACADB9E02CE9312 /* CameraPreviewView.swift */; };
 		112673D5A6A0D0201D2561DB /* DisplaySelectionPickerOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F148EF60EB7AC47020AE205 /* DisplaySelectionPickerOptionsTests.swift */; };
 		123D10E1A880B1BFF284E7A9 /* ShelfItemNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94186E233D6709FA37EEABE3 /* ShelfItemNormalizer.swift */; };
 		12C13FB005B1C9DC2E43223C /* OverlayStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E286AA6D19AE29569861B7C1 /* OverlayStateTests.swift */; };
+		155622DD8540FCE38C279F78 /* CameraMirrorMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58CE836C735A5A3E18C0EB12 /* CameraMirrorMonitor.swift */; };
 		171E658BE9CA10BAFED435A2 /* OverlayGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DC3572C69F21B08DF6620F1 /* OverlayGeometryTests.swift */; };
 		1AC2635E2397546DFB069916 /* OverlayViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09755201D3824EB7EEE7781 /* OverlayViewModel.swift */; };
 		2B38B1CA634177B1649293A2 /* OverlayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34C6648E0F8567BEE7A0A40E /* OverlayCoordinator.swift */; };
@@ -31,9 +33,12 @@
 		70021288AF7BC5C48B6EC394 /* ShelfSharingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6394FEFE69F16E593DC0D1C9 /* ShelfSharingService.swift */; };
 		73CDCD5B55F2046C5CCD425D /* NookBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114305291DDC086A12194EE3 /* NookBarApp.swift */; };
 		73E6D2BF2D20D1DC43B1B994 /* ShelfPresentationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D527E8D6F7CA5CCFD4AA1D0 /* ShelfPresentationServiceTests.swift */; };
+		744834CB6D55AB52D3AF9B9F /* CalendarStatusMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11FC0267BA4A60D85D38554 /* CalendarStatusMonitorTests.swift */; };
+		7A706F2EFC1473088AE53874 /* CalendarStatusMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164E50011D03734575381D28 /* CalendarStatusMonitor.swift */; };
 		81BCA1E80F55965F76D0D0CE /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CAEF373D2449D84551A5E9D /* AppPreferences.swift */; };
 		854C06853B9CBF675D442CFA /* DisplaySelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15C363B63F7B026816227D2B /* DisplaySelection.swift */; };
 		872EA38175BDE2D1221322B8 /* BatteryStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484A63D9038CC275D7F14677 /* BatteryStatus.swift */; };
+		8DDECA11A1635D18AAEEB9F3 /* CameraMirrorMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 845A7C44B7C696B4BC16C524 /* CameraMirrorMonitorTests.swift */; };
 		9478BB8D0792B1F0223416CB /* OverlayWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD1E2DFC046798B4C5CE717 /* OverlayWindowController.swift */; };
 		953EC8D2B7F1D12BE8460650 /* HoverTransitionPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C8657CF61CDB30F978F116 /* HoverTransitionPlannerTests.swift */; };
 		972887AAF81357DE8375115E /* NookBarAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBA1FB6CAE51A55AD4F1EAFF /* NookBarAppDelegate.swift */; };
@@ -70,6 +75,7 @@
 		114305291DDC086A12194EE3 /* NookBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarApp.swift; sourceTree = "<group>"; };
 		123ACC02297C3A808AA0A45E /* HoverTransition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverTransition.swift; sourceTree = "<group>"; };
 		15C363B63F7B026816227D2B /* DisplaySelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplaySelection.swift; sourceTree = "<group>"; };
+		164E50011D03734575381D28 /* CalendarStatusMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarStatusMonitor.swift; sourceTree = "<group>"; };
 		1A71B82EADCEF00AA17EBC2A /* NookBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NookBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2C7EF358E67128730B8ACD79 /* ShelfItemActionDispatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfItemActionDispatcherTests.swift; sourceTree = "<group>"; };
 		2CE2E55F74DFF02F4B0740F7 /* DisplayPanelReconciliationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayPanelReconciliationTests.swift; sourceTree = "<group>"; };
@@ -79,7 +85,9 @@
 		3FDDDE26956CCDFE35BA00B9 /* BatteryStatusMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryStatusMonitor.swift; sourceTree = "<group>"; };
 		45DCDAE668A7C7D261F91918 /* AppPreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferencesTests.swift; sourceTree = "<group>"; };
 		484A63D9038CC275D7F14677 /* BatteryStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryStatus.swift; sourceTree = "<group>"; };
+		58CE836C735A5A3E18C0EB12 /* CameraMirrorMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraMirrorMonitor.swift; sourceTree = "<group>"; };
 		5E5B75CEDEE6D7D62B382216 /* ShelfItemActionDispatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfItemActionDispatcher.swift; sourceTree = "<group>"; };
+		61E07A96EACADB9E02CE9312 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
 		6394FEFE69F16E593DC0D1C9 /* ShelfSharingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfSharingService.swift; sourceTree = "<group>"; };
 		6CAEF373D2449D84551A5E9D /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
 		6DC3572C69F21B08DF6620F1 /* OverlayGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayGeometryTests.swift; sourceTree = "<group>"; };
@@ -90,6 +98,7 @@
 		7BBB593FEEDF71BFB979A7FD /* ShelfPersistenceServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfPersistenceServiceTests.swift; sourceTree = "<group>"; };
 		7EB48A22C694A568CB1CB303 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
 		81CFED668D00C0B19F6C8642 /* OverlayGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayGeometry.swift; sourceTree = "<group>"; };
+		845A7C44B7C696B4BC16C524 /* CameraMirrorMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraMirrorMonitorTests.swift; sourceTree = "<group>"; };
 		87CC902FFE54F2D5E16A4126 /* NookBarOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarOverlayView.swift; sourceTree = "<group>"; };
 		94186E233D6709FA37EEABE3 /* ShelfItemNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfItemNormalizer.swift; sourceTree = "<group>"; };
 		969E9E07702540EBD091B989 /* ShelfFileManagementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfFileManagementService.swift; sourceTree = "<group>"; };
@@ -101,6 +110,7 @@
 		B5474847E57E63C9A344B7F2 /* BatteryStatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryStatusTests.swift; sourceTree = "<group>"; };
 		C6666C641B6DC03AA9C432BD /* DisplayPickerOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayPickerOption.swift; sourceTree = "<group>"; };
 		C6A665C32FDE776E0EB73B52 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		D11FC0267BA4A60D85D38554 /* CalendarStatusMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarStatusMonitorTests.swift; sourceTree = "<group>"; };
 		D2AB35CE144B5F09DFFFED3D /* DisplayPanelReconciliation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayPanelReconciliation.swift; sourceTree = "<group>"; };
 		DB9B52CA6622803FEB1798A0 /* NookBarSurfaceMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarSurfaceMetrics.swift; sourceTree = "<group>"; };
 		DBA1FB6CAE51A55AD4F1EAFF /* NookBarAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NookBarAppDelegate.swift; sourceTree = "<group>"; };
@@ -160,6 +170,23 @@
 			path = Overlay;
 			sourceTree = "<group>";
 		};
+		3C1310452941D225F07F7DBE /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				58CE836C735A5A3E18C0EB12 /* CameraMirrorMonitor.swift */,
+				61E07A96EACADB9E02CE9312 /* CameraPreviewView.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		442A143885C2D4129CC40762 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				164E50011D03734575381D28 /* CalendarStatusMonitor.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
 		63A8B489F5D88B1EBD7648E2 /* Battery */ = {
 			isa = PBXGroup;
 			children = (
@@ -174,6 +201,8 @@
 			children = (
 				45DCDAE668A7C7D261F91918 /* AppPreferencesTests.swift */,
 				B5474847E57E63C9A344B7F2 /* BatteryStatusTests.swift */,
+				D11FC0267BA4A60D85D38554 /* CalendarStatusMonitorTests.swift */,
+				845A7C44B7C696B4BC16C524 /* CameraMirrorMonitorTests.swift */,
 				2CE2E55F74DFF02F4B0740F7 /* DisplayPanelReconciliationTests.swift */,
 				9F148EF60EB7AC47020AE205 /* DisplaySelectionPickerOptionsTests.swift */,
 				A7C8657CF61CDB30F978F116 /* HoverTransitionPlannerTests.swift */,
@@ -256,6 +285,8 @@
 				114305291DDC086A12194EE3 /* NookBarApp.swift */,
 				DBA1FB6CAE51A55AD4F1EAFF /* NookBarAppDelegate.swift */,
 				63A8B489F5D88B1EBD7648E2 /* Battery */,
+				442A143885C2D4129CC40762 /* Calendar */,
+				3C1310452941D225F07F7DBE /* Camera */,
 				7AEC4ADC896B1CF1AEA74263 /* Displays */,
 				F41CC8FE578211507848A63D /* Domain */,
 				65C103E77F67DF00528ED093 /* MenuBar */,
@@ -350,6 +381,8 @@
 			files = (
 				52DD9EE0E24EB187D3ED3FDC /* AppPreferencesTests.swift in Sources */,
 				C5C3A69DF0E31A34A658CD06 /* BatteryStatusTests.swift in Sources */,
+				744834CB6D55AB52D3AF9B9F /* CalendarStatusMonitorTests.swift in Sources */,
+				8DDECA11A1635D18AAEEB9F3 /* CameraMirrorMonitorTests.swift in Sources */,
 				2C5EFCA3B41D45A5A6EFF8F3 /* DisplayPanelReconciliationTests.swift in Sources */,
 				112673D5A6A0D0201D2561DB /* DisplaySelectionPickerOptionsTests.swift in Sources */,
 				953EC8D2B7F1D12BE8460650 /* HoverTransitionPlannerTests.swift in Sources */,
@@ -373,6 +406,9 @@
 				81BCA1E80F55965F76D0D0CE /* AppPreferences.swift in Sources */,
 				872EA38175BDE2D1221322B8 /* BatteryStatus.swift in Sources */,
 				ED9E2B080FF6052BF23F55E1 /* BatteryStatusMonitor.swift in Sources */,
+				7A706F2EFC1473088AE53874 /* CalendarStatusMonitor.swift in Sources */,
+				155622DD8540FCE38C279F78 /* CameraMirrorMonitor.swift in Sources */,
+				05BA3AABCA1295ED8290249E /* CameraPreviewView.swift in Sources */,
 				03445A2D738532376D8ACA61 /* DisplayPanelReconciliation.swift in Sources */,
 				D6E88E64CF45526B19554E50 /* DisplayPickerOption.swift in Sources */,
 				AD480895A7F3F27D75FBAE9C /* DisplayRegistry.swift in Sources */,
@@ -494,6 +530,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = NookBar;
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "NookBar shows today's events in the expanded Calendar card when you enable Calendar access.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "NookBar shows a local live mirror only when you choose to open it.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -575,6 +613,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = NookBar;
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "NookBar shows today's events in the expanded Calendar card when you enable Calendar access.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "NookBar shows a local live mirror only when you choose to open it.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

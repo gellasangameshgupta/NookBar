@@ -24,6 +24,8 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: NookBar
         INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: NookBar shows today's events in the expanded Calendar card when you enable Calendar access.
+        INFOPLIST_KEY_NSCameraUsageDescription: NookBar shows a local live mirror only when you choose to open it.
     scheme:
       testTargets:
         - NookBarTests
