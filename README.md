@@ -11,6 +11,7 @@ NookBar is a macOS top-edge companion: a compact, non-activating surface that ex
 - Shows live internal-battery percentage and charging state, with immediate macOS power-source updates and a polling fallback.
 - Offers an opt-in Today card for upcoming calendar events; NookBar never requests reminder access in this first Calendar slice.
 - Offers an opt-in local Camera Mirror that creates no recordings and releases the camera when dismissed.
+- Provides opt-in Music Activity for Apple Music and Spotify. Its expanded card shows local player metadata, artwork or a player-icon fallback, timeline, and only the controls supported by that provider. It asks for macOS Automation approval only after you enable the selected provider. Apple Music local lyrics, a compact track-change sneak peek, and an ambient (non-audio-capturing) visualizer are optional. YouTube Music currently opens as a browser handoff; it has no browser automation or account connection.
 - Provides a persistent Drop Pad for files, HTTP(S) links, and text; dragging an accepted item over compact NookBar opens the pad before release. Text and links survive restarts as values, while files use security-scoped bookmarks to retain access. If a file can no longer be resolved, its Shelf row remains visible as a disabled “Reconnect file” item instead of disappearing.
 - Lets you manage Shelf items from the expanded surface: share any item, Quick Look and reveal available files, reconnect missing files, drag items back out, or remove any item.
 

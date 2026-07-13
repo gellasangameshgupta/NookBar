@@ -7,9 +7,11 @@ final class OverlayCoordinator {
     private let shelfStore: ShelfStore
     private let calendarMonitor: CalendarStatusMonitor
     private let cameraMonitor: CameraMirrorMonitor
+    private let musicMonitor: MusicActivityMonitor
     private var controllers: [String: OverlayWindowController] = [:]
     private var displaySelectionObserver: AnyCancellable?
     private var featureVisibilityObserver: AnyCancellable?
+    private var musicConfigurationObserver: AnyCancellable?
     private var screenObserver: NSObjectProtocol?
     private var scheduledReload: DispatchWorkItem?
 
@@ -18,20 +20,24 @@ final class OverlayCoordinator {
         batteryMonitor: BatteryStatusMonitor = BatteryStatusMonitor(),
         shelfStore: ShelfStore = ShelfStore(),
         calendarMonitor: CalendarStatusMonitor = CalendarStatusMonitor(),
-        cameraMonitor: CameraMirrorMonitor = CameraMirrorMonitor()
+        cameraMonitor: CameraMirrorMonitor = CameraMirrorMonitor(),
+        musicMonitor: MusicActivityMonitor = MusicActivityMonitor()
     ) {
         self.preferences = preferences
         self.batteryMonitor = batteryMonitor
         self.shelfStore = shelfStore
         self.calendarMonitor = calendarMonitor
         self.cameraMonitor = cameraMonitor
+        self.musicMonitor = musicMonitor
     }
 
     func start() {
         batteryMonitor.start()
         applyFeatureVisibility()
+        applyMusicConfiguration()
         observeDisplaySelectionIfNeeded()
         observeFeatureVisibilityIfNeeded()
+        observeMusicConfigurationIfNeeded()
 
         guard screenObserver == nil else {
             reloadPanels()
@@ -52,12 +58,15 @@ final class OverlayCoordinator {
     func stop() {
         batteryMonitor.stop()
         cameraMonitor.stopMirror()
+        musicMonitor.deactivate()
         scheduledReload?.cancel()
         scheduledReload = nil
         displaySelectionObserver?.cancel()
         displaySelectionObserver = nil
         featureVisibilityObserver?.cancel()
         featureVisibilityObserver = nil
+        musicConfigurationObserver?.cancel()
+        musicConfigurationObserver = nil
 
         if let screenObserver {
             NotificationCenter.default.removeObserver(screenObserver)
@@ -90,7 +99,8 @@ final class OverlayCoordinator {
                     batteryMonitor: batteryMonitor,
                     shelfStore: shelfStore,
                     calendarMonitor: calendarMonitor,
-                    cameraMonitor: cameraMonitor
+                    cameraMonitor: cameraMonitor,
+                    musicMonitor: musicMonitor
                 )
                 controllers[target.identifier] = controller
                 controller.show()
@@ -153,6 +163,29 @@ final class OverlayCoordinator {
                 controllers.values.forEach { $0.hideMirror() }
             }
         }
+    }
+
+    private func observeMusicConfigurationIfNeeded() {
+        guard musicConfigurationObserver == nil else {
+            return
+        }
+
+        musicConfigurationObserver = preferences.$musicActivityEnabled
+            .combineLatest(preferences.$musicProvider)
+            .dropFirst()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _, _ in
+                self?.applyMusicConfiguration()
+            }
+    }
+
+    private func applyMusicConfiguration() {
+        guard preferences.musicActivityEnabled else {
+            musicMonitor.deactivate()
+            return
+        }
+
+        musicMonitor.activate(providerKind: preferences.musicProvider)
     }
 
     private func selectedTargets() -> [DisplayTarget] {

@@ -64,6 +64,34 @@ final class AppPreferencesTests: XCTestCase {
         XCTAssertFalse(restored.calendarTodayEnabled)
         XCTAssertFalse(restored.cameraMirrorEnabled)
     }
+
+    func testMusicPreferencesHavePrivacyPreservingDefaults() {
+        let preferences = AppPreferences(store: InMemoryPreferencesStore())
+
+        XCTAssertFalse(preferences.musicActivityEnabled)
+        XCTAssertEqual(preferences.musicProvider, .appleMusic)
+        XCTAssertTrue(preferences.musicLyricsEnabled)
+        XCTAssertFalse(preferences.musicVisualizerEnabled)
+        XCTAssertTrue(preferences.musicSneakPeekEnabled)
+    }
+
+    func testMusicPreferencesPersistIndependently() {
+        let store = InMemoryPreferencesStore()
+        let preferences = AppPreferences(store: store)
+
+        preferences.setMusicActivityEnabled(true)
+        preferences.setMusicProvider(.spotify)
+        preferences.setMusicLyricsEnabled(false)
+        preferences.setMusicVisualizerEnabled(true)
+        preferences.setMusicSneakPeekEnabled(false)
+
+        let restored = AppPreferences(store: store)
+        XCTAssertTrue(restored.musicActivityEnabled)
+        XCTAssertEqual(restored.musicProvider, .spotify)
+        XCTAssertFalse(restored.musicLyricsEnabled)
+        XCTAssertTrue(restored.musicVisualizerEnabled)
+        XCTAssertFalse(restored.musicSneakPeekEnabled)
+    }
 }
 
 final class OverlayViewModelTests: XCTestCase {

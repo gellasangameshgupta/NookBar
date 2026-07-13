@@ -53,6 +53,11 @@ final class AppPreferences: ObservableObject {
     @Published private(set) var hoverOpenDelay: TimeInterval
     @Published private(set) var calendarTodayEnabled: Bool
     @Published private(set) var cameraMirrorEnabled: Bool
+    @Published private(set) var musicActivityEnabled: Bool
+    @Published private(set) var musicProvider: MusicProviderKind
+    @Published private(set) var musicLyricsEnabled: Bool
+    @Published private(set) var musicVisualizerEnabled: Bool
+    @Published private(set) var musicSneakPeekEnabled: Bool
 
     private let store: PreferencesStore
 
@@ -70,6 +75,19 @@ final class AppPreferences: ObservableObject {
             : true
         cameraMirrorEnabled = store.object(forKey: Keys.cameraMirrorEnabled) != nil
             ? store.bool(forKey: Keys.cameraMirrorEnabled)
+            : true
+        musicActivityEnabled = store.object(forKey: Keys.musicActivityEnabled) != nil
+            ? store.bool(forKey: Keys.musicActivityEnabled)
+            : false
+        musicProvider = MusicProviderKind(storageValue: store.string(forKey: Keys.musicProvider))
+        musicLyricsEnabled = store.object(forKey: Keys.musicLyricsEnabled) != nil
+            ? store.bool(forKey: Keys.musicLyricsEnabled)
+            : true
+        musicVisualizerEnabled = store.object(forKey: Keys.musicVisualizerEnabled) != nil
+            ? store.bool(forKey: Keys.musicVisualizerEnabled)
+            : false
+        musicSneakPeekEnabled = store.object(forKey: Keys.musicSneakPeekEnabled) != nil
+            ? store.bool(forKey: Keys.musicSneakPeekEnabled)
             : true
     }
 
@@ -106,6 +124,31 @@ final class AppPreferences: ObservableObject {
         store.set(value, forKey: Keys.cameraMirrorEnabled)
     }
 
+    func setMusicActivityEnabled(_ value: Bool) {
+        musicActivityEnabled = value
+        store.set(value, forKey: Keys.musicActivityEnabled)
+    }
+
+    func setMusicProvider(_ value: MusicProviderKind) {
+        musicProvider = value
+        store.set(value.storageValue, forKey: Keys.musicProvider)
+    }
+
+    func setMusicLyricsEnabled(_ value: Bool) {
+        musicLyricsEnabled = value
+        store.set(value, forKey: Keys.musicLyricsEnabled)
+    }
+
+    func setMusicVisualizerEnabled(_ value: Bool) {
+        musicVisualizerEnabled = value
+        store.set(value, forKey: Keys.musicVisualizerEnabled)
+    }
+
+    func setMusicSneakPeekEnabled(_ value: Bool) {
+        musicSneakPeekEnabled = value
+        store.set(value, forKey: Keys.musicSneakPeekEnabled)
+    }
+
     private func updateDisplaySelection(_ selection: DisplaySelection) {
         displaySelection = selection
         store.set(selection.storageValue, forKey: Keys.displaySelection)
@@ -122,4 +165,9 @@ private enum Keys {
     static let hoverOpenDelay = "hoverOpenDelay"
     static let calendarTodayEnabled = "calendarTodayEnabled"
     static let cameraMirrorEnabled = "cameraMirrorEnabled"
+    static let musicActivityEnabled = "musicActivityEnabled"
+    static let musicProvider = "musicProvider"
+    static let musicLyricsEnabled = "musicLyricsEnabled"
+    static let musicVisualizerEnabled = "musicVisualizerEnabled"
+    static let musicSneakPeekEnabled = "musicSneakPeekEnabled"
 }

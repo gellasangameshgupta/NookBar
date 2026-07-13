@@ -64,6 +64,55 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section("Music Activity") {
+                Picker(
+                    "Music provider",
+                    selection: Binding(
+                        get: { preferences.musicProvider },
+                        set: preferences.setMusicProvider
+                    )
+                ) {
+                    ForEach(MusicProviderKind.allCases) { provider in
+                        Text(provider.title).tag(provider)
+                    }
+                }
+
+                Toggle(
+                    "Enable Music Activity",
+                    isOn: Binding(
+                        get: { preferences.musicActivityEnabled },
+                        set: preferences.setMusicActivityEnabled
+                    )
+                )
+
+                Toggle(
+                    "Show track sneak peek",
+                    isOn: Binding(
+                        get: { preferences.musicSneakPeekEnabled },
+                        set: preferences.setMusicSneakPeekEnabled
+                    )
+                )
+
+                Toggle(
+                    "Show local lyrics when available",
+                    isOn: Binding(
+                        get: { preferences.musicLyricsEnabled },
+                        set: preferences.setMusicLyricsEnabled
+                    )
+                )
+
+                Toggle(
+                    "Show ambient visualizer",
+                    isOn: Binding(
+                        get: { preferences.musicVisualizerEnabled },
+                        set: preferences.setMusicVisualizerEnabled
+                    )
+                )
+
+                Text(musicProviderDisclosure)
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Display placement") {
                 Picker(
                     "Show NookBar on",
@@ -103,6 +152,15 @@ struct SettingsView: View {
             "NookBar appears once on every connected display."
         case .display:
             "NookBar follows this display when your screen configuration changes."
+        }
+    }
+
+    private var musicProviderDisclosure: String {
+        switch preferences.musicProvider {
+        case .appleMusic, .spotify:
+            "NookBar reads and controls this player only after you enable it. macOS may ask for Automation approval."
+        case .youTubeMusic:
+            "NookBar can open YouTube Music, but direct playback control requires a future browser integration."
         }
     }
 

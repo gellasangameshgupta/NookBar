@@ -10,17 +10,24 @@ This roadmap records approved completed slices and future candidates. Each futur
 - Local Calendar Today card using EventKit events already configured in macOS.
 - Local Camera Mirror with explicit consent, no recording, and session cleanup on dismissal.
 - Privacy and feature controls for Calendar Today and Camera Mirror.
+- Opt-in Music Activity with Apple Music and Spotify local automation, capability-gated controls, local-player lyrics, an ambient visualizer, and track-change sneak peeks.
 
 ## Next proposed milestone
 
-### Music Activity (B-06)
+### Full-screen compatibility (B-05)
 
-Start with a read-only now-playing provider, explicit unavailable states, and an independent NookBar music surface. Playback controls, external application automation, and visualizers remain deferred.
+Use public APIs and an explicit hide policy for full-screen content. The feature must leave normal macOS full-screen behavior intact and remain optional.
 
 ## Following candidates
 
-- Full-screen compatibility (B-05), using public APIs and an explicit hide policy.
 - Calendar depth, beginning with selected local calendars and optional reminders before any third-party account integration.
+
+## Music follow-ups
+
+- Evaluate a public, distribution-safe cross-player now-playing provider without adopting private media frameworks.
+- Design browser/OAuth integration for YouTube Music only after its scopes, token storage, data handling, disconnect flow, and network policy are approved.
+- Consider synchronized lyrics only with a user-selected, licensed source and clear retention policy; NookBar currently shows only lyrics made available by the local Apple Music player.
+- Keep the visualizer decorative unless a future user-approved audio-access design establishes a clear permission and performance model.
 
 ## Later phases
 

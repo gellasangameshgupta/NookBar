@@ -13,7 +13,8 @@ final class OverlayWindowController {
         batteryMonitor: BatteryStatusMonitor,
         shelfStore: ShelfStore,
         calendarMonitor: CalendarStatusMonitor,
-        cameraMonitor: CameraMirrorMonitor
+        cameraMonitor: CameraMirrorMonitor,
+        musicMonitor: MusicActivityMonitor
     ) {
         let viewModel = OverlayViewModel(preferences: preferences, shelfStore: shelfStore)
 
@@ -26,6 +27,7 @@ final class OverlayWindowController {
                 shelfStore: shelfStore,
                 calendarMonitor: calendarMonitor,
                 cameraMonitor: cameraMonitor,
+                musicMonitor: musicMonitor,
                 preferences: preferences
             )
         )
