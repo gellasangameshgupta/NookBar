@@ -8,7 +8,7 @@ final class OverlayGeometryTests: XCTestCase {
     func testHostIsCenteredAtTheTopOfTheScreen() {
         let frame = OverlayGeometry.hostFrame(screenFrame: screenFrame)
 
-        XCTAssertEqual(frame, CGRect(x: 610, y: 836, width: 420, height: 264))
+        XCTAssertEqual(frame, CGRect(x: 610, y: 650, width: 420, height: 450))
     }
 
     func testCompactSurfaceIsCenteredInsideTheHostAtTheTopOfTheScreen() {
@@ -23,7 +23,7 @@ final class OverlayGeometryTests: XCTestCase {
     func testExpandedSurfaceFillsTheHostAtTheTopOfTheScreen() {
         let frame = OverlayGeometry.surfaceFrame(
             screenFrame: screenFrame,
-            surfaceSize: .init(width: 420, height: 264)
+            surfaceSize: OverlayGeometry.hostSize
         )
 
         XCTAssertEqual(frame, OverlayGeometry.hostFrame(screenFrame: screenFrame))

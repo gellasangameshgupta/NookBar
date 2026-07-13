@@ -17,7 +17,7 @@ struct NookBarSurfaceMetrics: Equatable {
             )
         case .expanded:
             Self(
-                size: CGSize(width: 420, height: 264),
+                size: OverlayGeometry.hostSize,
                 topCornerRadius: 19,
                 bottomCornerRadius: 24,
                 headerHeight: 52

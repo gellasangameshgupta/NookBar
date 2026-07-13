@@ -8,6 +8,7 @@ struct NookBarOverlayView: View {
     @ObservedObject var shelfStore: ShelfStore
     @ObservedObject var calendarMonitor: CalendarStatusMonitor
     @ObservedObject var cameraMonitor: CameraMirrorMonitor
+    @ObservedObject var musicMonitor: MusicActivityMonitor
     @ObservedObject var preferences: AppPreferences
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
@@ -99,15 +100,29 @@ struct NookBarOverlayView: View {
 
     private var compactContent: some View {
         HStack(spacing: 8) {
-            Image(systemName: batteryMonitor.status.symbolName)
-                .foregroundStyle(batteryMonitor.status.isCharging ? Color(red: 0.43, green: 0.86, blue: 0.69) : .white)
-            Text("NookBar")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.white)
-            if batteryMonitor.status.isAvailable {
-                Text(batteryMonitor.status.compactLabel)
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.white.opacity(0.72))
+            if showsMusicSneakPeek, let snapshot = musicMonitor.snapshot {
+                Image(systemName: snapshot.isPlaying ? "music.note" : "pause.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(musicAccent)
+                Text(snapshot.title)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                Text(snapshot.artist)
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.58))
+                    .lineLimit(1)
+            } else {
+                Image(systemName: batteryMonitor.status.symbolName)
+                    .foregroundStyle(batteryMonitor.status.isCharging ? Color(red: 0.43, green: 0.86, blue: 0.69) : .white)
+                Text("NookBar")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white)
+                if batteryMonitor.status.isAvailable {
+                    Text(batteryMonitor.status.compactLabel)
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.white.opacity(0.72))
+                }
             }
             if isCameraActive {
                 Image(systemName: "camera.fill")
@@ -125,6 +140,8 @@ struct NookBarOverlayView: View {
             expandedHeader
 
             VStack(spacing: 12) {
+                MusicActivityCard(monitor: musicMonitor, preferences: preferences)
+
                 HStack(spacing: 12) {
                     if viewModel.isMirrorVisible {
                         mirrorTile
@@ -452,6 +469,10 @@ struct NookBarOverlayView: View {
         Color(red: 0.95, green: 0.72, blue: 0.36)
     }
 
+    private var musicAccent: Color {
+        Color(red: 0.97, green: 0.37, blue: 0.48)
+    }
+
     private var mirrorStatusSymbol: String {
         switch cameraMonitor.state {
         case .denied:
@@ -526,6 +547,10 @@ struct NookBarOverlayView: View {
         case .notDetermined, .ready, .denied, .unavailable, .failed:
             false
         }
+    }
+
+    private var showsMusicSneakPeek: Bool {
+        preferences.musicSneakPeekEnabled && musicMonitor.isSneakPeekVisible && musicMonitor.snapshot != nil
     }
 
     private var usesAccessibleFallback: Bool {

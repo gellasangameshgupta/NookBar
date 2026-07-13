@@ -1,7 +1,7 @@
 import CoreGraphics
 
 enum OverlayGeometry {
-    static let hostSize = CGSize(width: 420, height: 264)
+    static let hostSize = CGSize(width: 420, height: 450)
 
     static func hostFrame(screenFrame: CGRect) -> CGRect {
         CGRect(
