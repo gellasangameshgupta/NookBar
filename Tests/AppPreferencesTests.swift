@@ -45,6 +45,25 @@ final class AppPreferencesTests: XCTestCase {
         preferences.setHoverOpenDelay(3)
         XCTAssertEqual(preferences.hoverOpenDelay, 1)
     }
+
+    func testFeatureControlsDefaultToEnabled() {
+        let preferences = AppPreferences(store: InMemoryPreferencesStore())
+
+        XCTAssertTrue(preferences.calendarTodayEnabled)
+        XCTAssertTrue(preferences.cameraMirrorEnabled)
+    }
+
+    func testFeatureControlsPersistIndependently() {
+        let store = InMemoryPreferencesStore()
+        let preferences = AppPreferences(store: store)
+
+        preferences.setCalendarTodayEnabled(false)
+        preferences.setCameraMirrorEnabled(false)
+
+        let restored = AppPreferences(store: store)
+        XCTAssertFalse(restored.calendarTodayEnabled)
+        XCTAssertFalse(restored.cameraMirrorEnabled)
+    }
 }
 
 final class OverlayViewModelTests: XCTestCase {

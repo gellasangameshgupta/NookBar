@@ -43,6 +43,27 @@ struct SettingsView: View {
                 }
             }
 
+            Section("Features") {
+                Toggle(
+                    "Show Calendar Today",
+                    isOn: Binding(
+                        get: { preferences.calendarTodayEnabled },
+                        set: preferences.setCalendarTodayEnabled
+                    )
+                )
+
+                Toggle(
+                    "Enable Camera Mirror",
+                    isOn: Binding(
+                        get: { preferences.cameraMirrorEnabled },
+                        set: preferences.setCameraMirrorEnabled
+                    )
+                )
+
+                Text("These controls change NookBar only. macOS permissions stay under your control.")
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Display placement") {
                 Picker(
                     "Show NookBar on",
@@ -61,7 +82,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(minWidth: 360, minHeight: 280)
+        .frame(minWidth: 360, minHeight: 360)
         .navigationTitle("NookBar Settings")
         .onAppear(perform: reloadDisplays)
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in

@@ -3,6 +3,7 @@ import SwiftUI
 
 final class OverlayWindowController {
     private var screen: NSScreen
+    private let viewModel: OverlayViewModel
     private let hostingView: NSHostingView<NookBarOverlayView>
     private let panel: NookBarPanel
 
@@ -17,13 +18,15 @@ final class OverlayWindowController {
         let viewModel = OverlayViewModel(preferences: preferences, shelfStore: shelfStore)
 
         self.screen = screen
+        self.viewModel = viewModel
         hostingView = NSHostingView(
             rootView: NookBarOverlayView(
                 viewModel: viewModel,
                 batteryMonitor: batteryMonitor,
                 shelfStore: shelfStore,
                 calendarMonitor: calendarMonitor,
-                cameraMonitor: cameraMonitor
+                cameraMonitor: cameraMonitor,
+                preferences: preferences
             )
         )
         panel = NookBarPanel(
@@ -46,6 +49,10 @@ final class OverlayWindowController {
 
     func close() {
         panel.orderOut(nil)
+    }
+
+    func hideMirror() {
+        viewModel.hideMirror()
     }
 
     private func updateHostGeometry() {
