@@ -9,6 +9,7 @@ final class OverlayCoordinator {
     private let cameraMonitor: CameraMirrorMonitor
     private var controllers: [String: OverlayWindowController] = [:]
     private var displaySelectionObserver: AnyCancellable?
+    private var featureVisibilityObserver: AnyCancellable?
     private var screenObserver: NSObjectProtocol?
     private var scheduledReload: DispatchWorkItem?
 
@@ -28,9 +29,9 @@ final class OverlayCoordinator {
 
     func start() {
         batteryMonitor.start()
-        calendarMonitor.refresh()
-        cameraMonitor.refresh()
+        applyFeatureVisibility()
         observeDisplaySelectionIfNeeded()
+        observeFeatureVisibilityIfNeeded()
 
         guard screenObserver == nil else {
             reloadPanels()
@@ -55,6 +56,8 @@ final class OverlayCoordinator {
         scheduledReload = nil
         displaySelectionObserver?.cancel()
         displaySelectionObserver = nil
+        featureVisibilityObserver?.cancel()
+        featureVisibilityObserver = nil
 
         if let screenObserver {
             NotificationCenter.default.removeObserver(screenObserver)
@@ -116,6 +119,40 @@ final class OverlayCoordinator {
             .sink { [weak self] _ in
                 self?.reloadPanels()
             }
+    }
+
+    private func observeFeatureVisibilityIfNeeded() {
+        guard featureVisibilityObserver == nil else {
+            return
+        }
+
+        featureVisibilityObserver = preferences.$calendarTodayEnabled
+            .combineLatest(preferences.$cameraMirrorEnabled)
+            .dropFirst()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _, _ in
+                self?.applyFeatureVisibility()
+            }
+    }
+
+    private func applyFeatureVisibility() {
+        for effect in FeatureVisibilityPolicy.effects(
+            calendarTodayEnabled: preferences.calendarTodayEnabled,
+            cameraMirrorEnabled: preferences.cameraMirrorEnabled
+        ) {
+            switch effect {
+            case .refreshCalendar:
+                calendarMonitor.setEnabled(true)
+                calendarMonitor.refresh()
+            case .clearCalendar:
+                calendarMonitor.setEnabled(false)
+            case .refreshCamera:
+                cameraMonitor.refresh()
+            case .stopCameraMirror:
+                cameraMonitor.stopMirror()
+                controllers.values.forEach { $0.hideMirror() }
+            }
+        }
     }
 
     private func selectedTargets() -> [DisplayTarget] {

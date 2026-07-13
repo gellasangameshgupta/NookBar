@@ -51,6 +51,8 @@ final class AppPreferences: ObservableObject {
     @Published private(set) var displaySelection: DisplaySelection
     @Published private(set) var expandsOnHover: Bool
     @Published private(set) var hoverOpenDelay: TimeInterval
+    @Published private(set) var calendarTodayEnabled: Bool
+    @Published private(set) var cameraMirrorEnabled: Bool
 
     private let store: PreferencesStore
 
@@ -63,6 +65,12 @@ final class AppPreferences: ObservableObject {
                 ? store.double(forKey: Keys.hoverOpenDelay)
                 : HoverTransitionPlanner.defaultExpansionDelay
         )
+        calendarTodayEnabled = store.object(forKey: Keys.calendarTodayEnabled) != nil
+            ? store.bool(forKey: Keys.calendarTodayEnabled)
+            : true
+        cameraMirrorEnabled = store.object(forKey: Keys.cameraMirrorEnabled) != nil
+            ? store.bool(forKey: Keys.cameraMirrorEnabled)
+            : true
     }
 
     func selectAllDisplays() {
@@ -88,6 +96,16 @@ final class AppPreferences: ObservableObject {
         store.set(validValue, forKey: Keys.hoverOpenDelay)
     }
 
+    func setCalendarTodayEnabled(_ value: Bool) {
+        calendarTodayEnabled = value
+        store.set(value, forKey: Keys.calendarTodayEnabled)
+    }
+
+    func setCameraMirrorEnabled(_ value: Bool) {
+        cameraMirrorEnabled = value
+        store.set(value, forKey: Keys.cameraMirrorEnabled)
+    }
+
     private func updateDisplaySelection(_ selection: DisplaySelection) {
         displaySelection = selection
         store.set(selection.storageValue, forKey: Keys.displaySelection)
@@ -102,4 +120,6 @@ private enum Keys {
     static let displaySelection = "displaySelection"
     static let expandsOnHover = "expandsOnHover"
     static let hoverOpenDelay = "hoverOpenDelay"
+    static let calendarTodayEnabled = "calendarTodayEnabled"
+    static let cameraMirrorEnabled = "cameraMirrorEnabled"
 }

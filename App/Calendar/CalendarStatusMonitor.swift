@@ -25,6 +25,7 @@ final class CalendarStatusMonitor: ObservableObject {
     @Published private(set) var events: [CalendarEvent] = []
 
     private let provider: CalendarEventProviding
+    private var isEnabled = true
 
     init(provider: CalendarEventProviding = SystemCalendarEventProvider()) {
         self.provider = provider
@@ -33,15 +34,22 @@ final class CalendarStatusMonitor: ObservableObject {
 
     func refresh() {
         accessState = provider.accessState()
-        events = accessState == .authorized ? provider.eventsToday() : []
+        events = isEnabled && accessState == .authorized ? provider.eventsToday() : []
     }
 
     func requestAccess() {
         provider.requestAccess { [weak self] state in
             DispatchQueue.main.async {
                 self?.accessState = state
-                self?.events = state == .authorized ? self?.provider.eventsToday() ?? [] : []
+                self?.events = self?.isEnabled == true && state == .authorized ? self?.provider.eventsToday() ?? [] : []
             }
+        }
+    }
+
+    func setEnabled(_ enabled: Bool) {
+        isEnabled = enabled
+        if !enabled {
+            events = []
         }
     }
 }

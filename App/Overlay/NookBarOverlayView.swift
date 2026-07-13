@@ -8,6 +8,7 @@ struct NookBarOverlayView: View {
     @ObservedObject var shelfStore: ShelfStore
     @ObservedObject var calendarMonitor: CalendarStatusMonitor
     @ObservedObject var cameraMonitor: CameraMirrorMonitor
+    @ObservedObject var preferences: AppPreferences
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
@@ -134,7 +135,9 @@ struct NookBarOverlayView: View {
                 }
 
                 shelfList
-                calendarSummary
+                if preferences.calendarTodayEnabled {
+                    calendarSummary
+                }
             }
             .padding(14)
         }
@@ -361,12 +364,14 @@ struct NookBarOverlayView: View {
                 .font(.headline)
                 .foregroundStyle(.white)
             Spacer()
-            Button(action: toggleMirror) {
-                Image(systemName: viewModel.isMirrorVisible ? "camera.fill" : "camera")
+            if preferences.cameraMirrorEnabled {
+                Button(action: toggleMirror) {
+                    Image(systemName: viewModel.isMirrorVisible ? "camera.fill" : "camera")
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(viewModel.isMirrorVisible ? shelfAccent : .white.opacity(0.78))
+                .accessibilityLabel(viewModel.isMirrorVisible ? "Stop Mirror" : "Open Mirror")
             }
-            .buttonStyle(.borderless)
-            .foregroundStyle(viewModel.isMirrorVisible ? shelfAccent : .white.opacity(0.78))
-            .accessibilityLabel(viewModel.isMirrorVisible ? "Stop Mirror" : "Open Mirror")
             Button(action: viewModel.collapse) {
                 Image(systemName: "chevron.up")
             }
@@ -497,6 +502,10 @@ struct NookBarOverlayView: View {
     }
 
     private func toggleMirror() {
+        guard preferences.cameraMirrorEnabled else {
+            return
+        }
+
         if viewModel.isMirrorVisible {
             viewModel.hideMirror()
             cameraMonitor.stopMirror()

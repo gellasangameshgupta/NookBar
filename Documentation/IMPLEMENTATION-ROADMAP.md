@@ -9,16 +9,16 @@ This roadmap records approved completed slices and future candidates. Each futur
 - Durable Shelf ingest, persistence, and management actions.
 - Local Calendar Today card using EventKit events already configured in macOS.
 - Local Camera Mirror with explicit consent, no recording, and session cleanup on dismissal.
+- Privacy and feature controls for Calendar Today and Camera Mirror.
 
 ## Next proposed milestone
 
-### Privacy & Feature Controls (B-14.1)
+### Music Activity (B-06)
 
-Add a small Settings section for Calendar Today and Camera Mirror. Each feature can be disabled independently, immediately removes its NookBar surface, and does not start its monitor while disabled. This is a focused first slice of B-14 rather than a broad onboarding flow.
+Start with a read-only now-playing provider, explicit unavailable states, and an independent NookBar music surface. Playback controls, external application automation, and visualizers remain deferred.
 
 ## Following candidates
 
-- Music activity (B-06), starting with one read-only now-playing provider and clear unavailable states.
 - Full-screen compatibility (B-05), using public APIs and an explicit hide policy.
 - Calendar depth, beginning with selected local calendars and optional reminders before any third-party account integration.
 
